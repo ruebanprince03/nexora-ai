@@ -1,31 +1,33 @@
 # NEXORA AI
 
-**One space. Infinite possibilities.**
+A minimal, free-to-use all-in-one AI workspace.
 
-A free-first all-in-one AI platform concept.
+## AI Chat: runs on your device
 
-## Stack
-- Next.js App Router
-- React + TypeScript
-- Tailwind CSS
-- Lucide icons
+The first chat module uses [WebLLM](https://github.com/mlc-ai/web-llm) and the Qwen2.5 0.5B Instruct model. Inference runs locally in the browser through WebGPU. The app does not require a hosted AI API key or Vercel AI Gateway.
 
-## Run locally
+### Requirements and first run
+- A modern browser with WebGPU support.
+- The first chat request downloads the model (approximately 1 GB of model assets; actual transfer can vary) and may take several minutes.
+- Model files are cached by the browser when supported. After the initial download, inference can run without a network connection, subject to browser cache availability.
+- Performance depends on the device's GPU, memory, browser, and power settings. The 0.5B model is intentionally small and is less capable than larger hosted models.
+- The model is loaded only when the user first sends a message. If WebGPU is unavailable, the chat displays a compatibility error.
+
+## Development
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Prototype includes
-- Responsive landing page and dashboard shell
-- Searchable, filterable AI tool directory
-- AI Chat demo UI (no model API connected yet)
-- Coming-soon cards for image, document, voice, study and workspace modules
+Open http://localhost:3000.
 
-## Roadmap
-1. Connect a secure AI chat backend.
-2. Add image generation and document workflows.
-3. Add voice and learning tools.
-4. Add user accounts, rate limits and privacy controls if needed.
+## Deployment
+Deploy on Vercel or another Next.js hosting provider. No AI provider environment variables are required for the local chat module.
 
-Never commit API keys or secrets. Keep provider credentials server-side.
+## Technology
+- Next.js 15, React 19, TypeScript, Tailwind CSS
+- WebLLM + WebGPU
+- Qwen2.5-0.5B-Instruct (MLC format)
+
+More tools will be added in phases.
