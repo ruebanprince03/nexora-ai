@@ -1,39 +1,33 @@
 # NEXORA AI
 
-**One space. Infinite possibilities.**
+A minimal, free-to-use all-in-one AI workspace.
 
-A free-first all-in-one AI platform concept.
+## AI Chat: runs on your device
 
-## Stack
-- Next.js App Router
-- React + TypeScript
-- Tailwind CSS
-- Lucide icons
-- Vercel AI SDK + AI Gateway
+The first chat module uses [WebLLM](https://github.com/mlc-ai/web-llm) and the Qwen2.5 0.5B Instruct model. Inference runs locally in the browser through WebGPU. The app does not require a hosted AI API key or Vercel AI Gateway.
 
-## Run locally
+### Requirements and first run
+- A modern browser with WebGPU support.
+- The first chat request downloads the model (approximately 1 GB of model assets; actual transfer can vary) and may take several minutes.
+- Model files are cached by the browser when supported. After the initial download, inference can run without a network connection, subject to browser cache availability.
+- Performance depends on the device's GPU, memory, browser, and power settings. The 0.5B model is intentionally small and is less capable than larger hosted models.
+- The model is loaded only when the user first sends a message. If WebGPU is unavailable, the chat displays a compatibility error.
+
+## Development
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Live AI Chat setup
-The chat API uses Vercel AI Gateway. On Vercel, the AI SDK can authenticate with the deployment's OIDC identity. For local development, create an AI Gateway API key and set `AI_GATEWAY_API_KEY` in `.env.local`.
+Open http://localhost:3000.
 
-Optional model override:
-```env
-NEXORA_AI_MODEL=nvidia/nemotron-3.5-lightning
-```
+## Deployment
+Deploy on Vercel or another Next.js hosting provider. No AI provider environment variables are required for the local chat module.
 
-The default model is currently promoted as free, but model availability, free-tier eligibility and rate limits can change. Verify your team's model access in AI Gateway. Never commit API keys or secrets.
+## Technology
+- Next.js 15, React 19, TypeScript, Tailwind CSS
+- WebLLM + WebGPU
+- Qwen2.5-0.5B-Instruct (MLC format)
 
-## Modules
-- Live AI Chat with conversation context
-- Searchable tool directory
-- Coming soon: Image Studio, Document Assistant, Voice Studio, Study Companion and AI Workspace
-
-## Roadmap
-1. Expand model choices and usage controls.
-2. Add image generation and document workflows.
-3. Add voice and learning tools.
-4. Add user accounts, rate limits, saved chats and privacy controls.
+More tools will be added in phases.
