@@ -11,11 +11,11 @@
     "start": "next start"
   },
   "dependencies": {
-    "ai": "^7.0.0",
     "lucide-react": "^0.468.0",
     "next": "^15.1.4",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "@mlc-ai/web-llm": "^0.2.89"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
